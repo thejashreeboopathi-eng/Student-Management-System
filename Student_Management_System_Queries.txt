@@ -1,0 +1,47 @@
+CREATE TABLE Students (
+
+);
+
+StudentID INTEGER PRIMARY KEY AUTOINCREMENT,
+Name TEXT,
+Gender TEXT,
+Age INTEGER,
+Grade TEXT,
+MathScore INTEGER,
+ScienceScore INTEGER,
+EnglishScore INTEGER
+INSERT INTO Students (Name, Gender, Age, Grade, MathScore, ScienceScore, EnglishScore)
+VALUES
+('Aarav','M',15,10',85,78,88),
+('Diya','F',16,'10',92,90,87),
+('Rohan','M',15,10',68,74,70),
+('Sneha','F',14,9',75,80,85),
+('Ishaan','M',14,9',90,85,95),
+('Ananya','F',15,'10',60,65,70),
+('Kabir','M',16,11',88,91,90),
+('Meera','F',16,11',95,93,92),
+('Arjun','M',15,10',55,60,58),
+('Priya','F',14,9',70,72,75);
+
+SELECT * FROM Student;
+
+SELECT AVG(MathScore) AS AvgMath, AVG(ScienceScore) AS AvgScience, AVG(EnglishScore) AS AvgEnglish FROM Student;
+
+SELECT Name,(MathScore + ScienceScore + EnglishScore) AS TotalScore
+FROM Student
+ORDER BY TotalScore DESC
+LIMIT 1;
+
+SELECT Grade,
+COUNT(*) AS StudentCount FROM Student
+GROUP BY Grade;
+
+SELECT Gender, AVG(MathScore) AS AvgMath, AVG(ScienceScore) AS AvgScience, AVG(EnglishScore) AS AvgEnglish FROM Student
+GROUP BY Gender;
+
+SELECT * FROM Student
+WHERE MathScore > 80;
+
+UPDATE Student
+SET Grade = '11'
+WHERE Student_ID = 3;
