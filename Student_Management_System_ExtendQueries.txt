@@ -1,0 +1,103 @@
+CREATE TABLE Students (
+
+);
+
+StudentID INTEGER PRIMARY KEY AUTOINCREMENT,
+Name TEXT,
+Gender TEXT,
+Age INTEGER,
+Grade TEXT,
+MathScore INTEGER,
+ScienceScore INTEGER,
+EnglishScore INTEGER
+INSERT INTO Students (Name, Gender, Age, Grade, MathScore, ScienceScore, EnglishScore)
+VALUES
+('Aarav','M',15,10',85,78,88),
+('Diya','F',16,'10',92,90,87),
+('Rohan','M',15,10',68,74,70),
+('Sneha','F',14,9',75,80,85),
+('Ishaan','M',14,9',90,85,95),
+('Ananya','F',15,'10',60,65,70),
+('Kabir','M',16,11',88,91,90),
+('Meera','F',16,11',95,93,92),
+('Arjun','M',15,10',55,60,58),
+('Priya','F',14,9',70,72,75);
+
+SELECT * FROM Student;
+
+SELECT AVG(MathScore) AS AvgMath, AVG(ScienceScore) AS AvgScience, AVG(EnglishScore) AS AvgEnglish FROM Student;
+
+SELECT Name,(MathScore + ScienceScore + EnglishScore) AS TotalScore
+FROM Student
+ORDER BY TotalScore DESC
+LIMIT 1;
+
+SELECT Grade,
+COUNT(*) AS StudentCount FROM Student
+GROUP BY Grade;
+
+SELECT Gender, AVG(MathScore) AS AvgMath, AVG(ScienceScore) AS AvgScience, AVG(EnglishScore) AS AvgEnglish FROM Student
+GROUP BY Gender;
+
+SELECT * FROM Student
+WHERE MathScore > 80;
+
+UPDATE Student
+SET Grade = '11'
+WHERE Student_ID = 3;
+
+CREATE TABLE "Courses" (
+	"id"	INTEGER,
+	"name"	TEXT,
+	PRIMARY KEY("id")
+);
+
+INSERT INTO courses VALUES (1, 'Mathematics');
+INSERT INTO courses VALUES (2, 'Physics');
+INSERT INTO courses VALUES (3, 'Chemistry');
+INSERT INTO courses VALUES (4, 'Biology');
+INSERT INTO courses VALUES (5, 'Computer Science');
+INSERT INTO courses VALUES (6, 'English');
+INSERT INTO courses VALUES (7, 'History');
+INSERT INTO courses VALUES (8, 'Geography');
+INSERT INTO courses VALUES (9, 'Economics');
+INSERT INTO courses VALUES (10, 'Statistics');
+
+CREATE TABLE "Enrollments" (
+	"Student_ID"	INTEGER,
+	"Course_ID"	INTEGER,
+	"Grade"	INTEGER,
+	FOREIGN KEY("Course_ID") REFERENCES "Courses"("id"),
+	FOREIGN KEY("Student_ID") REFERENCES "Student"("Student_ID")
+);
+
+INSERT INTO enrollments VALUES (1, 1, 85);
+INSERT INTO enrollments VALUES (2, 2, 78);
+INSERT INTO enrollments VALUES (3, 3, 92);
+INSERT INTO enrollments VALUES (4, 4, 67);
+INSERT INTO enrollments VALUES (5, 5, 45);
+INSERT INTO enrollments VALUES (6, 6, 88);
+INSERT INTO enrollments VALUES (7, 7, 33);
+INSERT INTO enrollments VALUES (8, 8, 74);
+INSERT INTO enrollments VALUES (9, 9, 59);
+INSERT INTO enrollments VALUES (10, 10, 96);
+
+SELECT s.Name, c.name AS Course
+FROM Student s
+JOIN enrollments e ON s.Student_ID = e.student_id
+JOIN courses c ON e.course_id = c.id;
+
+SELECT c.name AS Course, AVG(e.grade) AS Average_Grade
+FROM enrollments e
+JOIN courses c ON e.course_id = c.id
+GROUP BY c.name;
+
+SELECT s.Name, e.grade
+FROM Student s
+JOIN enrollments e ON s.Student_ID = e.student_id
+ORDER BY e.grade DESC
+LIMIT 3;
+
+SELECT COUNT(*) AS Failed_Students
+FROM enrollments
+WHERE grade < 40;
